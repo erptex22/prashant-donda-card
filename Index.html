@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+
+<title>Prashant Donda | Digital Visiting Card</title>
+
+<style>
+:root {
+  --bg: #101827;
+  --card: #182438;
+  --accent: #d9ad62;
+  --text: #ffffff;
+  --muted: #aab6c7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  padding: 25px 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle at top, #283a55, #101827 65%);
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 25px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+
+.header {
+  height: 115px;
+  background: linear-gradient(135deg, #c79548, #f1d49a);
+  position: relative;
+}
+
+.profile {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #24354c;
+  border: 5px solid var(--card);
+  margin: -56px auto 15px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 28px;
+  font-weight: bold;
+  overflow: hidden;
+}
+
+.profile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content {
+  padding: 0 25px 28px;
+}
+
+h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
+  letter-spacing: .3px;
+}
+
+.job {
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.bio {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255,255,255,.1);
+  margin-bottom: 22px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.action {
+  text-decoration: none;
+  color: white;
+  background: #24354c;
+  padding: 13px 5px;
+  border-radius: 13px;
+  font-size: 11px;
+  transition: .2s;
+}
+
+.action:hover {
+  background: #354b68;
+  transform: translateY(-3px);
+}
+
+.action span {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.contact-info {
+  text-align: left;
+  margin-bottom: 23px;
+}
+
+.contact-info p {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-info strong {
+  color: white;
+  display: inline-block;
+  width: 75px;
+}
+
+.contact-info a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 15px;
+  width: 100%;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.save {
+  background: var(--accent);
+  color: #172033;
+}
+
+.copy {
+  background: #293c56;
+  color: white;
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+.qr-section {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.qr-section h3 {
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+.qr-placeholder {
+  width: 135px;
+  height: 135px;
+  border: 2px dashed #718198;
+  border-radius: 12px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 10px;
+}
+
+.qr-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.qr-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.footer {
+  padding: 15px;
+  background: rgba(0,0,0,.15);
+  font-size: 11px;
+  color: #8998ad;
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #d9ad62;
+  color: #172033;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+  opacity: 0;
+  transition: .3s;
+  pointer-events: none;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 360px) {
+  .content { padding: 0 16px 22px; }
+  h1 { font-size: 23px; }
+  .actions { gap: 6px; }
+  .action { font-size: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="header"></div>
+
+  <div class="profile">
+    <!-- Replace with your profile photo:
+    <img src="profile.jpg" alt="Prashant Donda">
+    -->
+    <img src="profile.jpg" alt="Prashant Donda">
+  </div>
+
+  <div class="content">
+
+    <h1>Prashant Donda</h1>
+
+    <div class="job">
+      Director | ERP Industries Pvt. Ltd.
+    </div>
+
+    <div class="bio">
+      Yran Dealer
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="actions">
+
+      <a class="action" href="tel:+917500076306">
+        <span>📞</span>Call
+      </a>
+
+      <a class="action" href="mailto:Erptex22@gmail.com">
+        <span>✉️</span>Email
+      </a>
+
+      <a class="action"
+         href="https://wa.me/7600075306"
+         target="_blank"
+         rel="noopener">
+        <span>💬</span>WhatsApp
+      </a>
+
+      <a class="action"
+         href="https://share.google/lgcK1ZV7zAFzIh41c"
+         target="_blank"
+         rel="noopener">
+        <span>🌐</span>Website
+      </a>
+
+    </div>
+
+    <!-- CONTACT INFORMATION -->
+    <div class="contact-info">
+
+      <p>
+        <strong>Phone</strong>
+        <a href="tel:+917500076306">
+          +91 75000 76306
+        </a>
+      </p>
+
+      <p>
+        <strong>Email</strong>
+        <a href="mailto:Erptex22@gmail.com">
+          Erptex22@gmail.com
+        </a>
+      </p>
+
+      <p>
+        <strong>Company</strong>
+        ERP Industries Pvt. Ltd.
+      </p>
+
+      <p>
+        <strong>Website</strong>
+        <a href="https://share.google/lgcK1ZV7zAFzIh41c"
+           target="_blank"
+           rel="noopener">
+          Visit Website
+        </a>
+      </p>
+
+    </div>
+
+    <!-- MAIN BUTTONS -->
+    <div class="buttons">
+
+      <button class="btn save" onclick="saveContact()">
+        ⬇ Save to Contacts
+      </button>
+
+      <button class="btn copy" onclick="copyLink()">
+        🔗 Copy Visiting Card Link
+      </button>
+
+    </div>
+
+    <!-- QR CODE PLACEHOLDER -->
+    <div class="qr-section">
+
+      <h3>SCAN TO CONNECT</h3>
+
+      <div class="qr-placeholder">
+
+        <!-- Add your genuine QR image here:
+        <img src="qr-code.png" alt="Scan to open digital visiting card">
+        -->
+
+        <img src="qr-code.png" alt="Scan to open digital visiting card">
+
+      </div>
+
+      <p class="qr-note">
+        Scan this QR code to view my digital visiting card.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="footer">
+    © <span id="year"></span> ERP Industries Pvt. Ltd.
+    | Digital Visiting Card
+  </div>
+
+</div>
+
+<div class="toast" id="toast">
+  Link copied successfully!
+</div>
+
+<script>
+
+// Automatically update copyright year
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+
+// GENERATE AND DOWNLOAD VCARD
+function saveContact() {
+
+  const vcard = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "N:Donda;Prashant;;;",
+    "FN:Prashant Donda",
+    "ORG:ERP Industries Pvt. Ltd.",
+    "TITLE:Director",
+    "TEL;TYPE=CELL:+917500076306",
+    "EMAIL;TYPE=INTERNET:Erptex22@gmail.com",
+    "URL:https://share.google/lgcK1ZV7zAFzIh41c",
+    "NOTE:Yran Dealer",
+    "END:VCARD"
+  ].join("\r\n") + "\r\n";
+
+  const blob = new Blob(
+    [vcard],
+    { type: "text/vcard;charset=utf-8" }
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "Prashant_Donda.vcf";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  showToast("Contact card downloaded successfully!");
+}
+
+
+// COPY VISITING CARD LINK
+async function copyLink() {
+
+  const currentLink = window.location.href;
+
+  try {
+
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(currentLink);
+    } else {
+      const textarea = document.createElement("textarea");
+      textarea.value = currentLink;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      const success = document.execCommand("copy");
+      document.body.removeChild(textarea);
+
+      if (!success) throw new Error("Copy failed");
+    }
+
+    showToast("Visiting card link copied!");
+
+  } catch (error) {
+
+    showToast("Unable to copy. Please copy the URL manually.");
+
+  }
+
+}
+
+
+// SHOW NOTIFICATION
+let toastTimer;
+
+function showToast(message) {
+
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+
+}
+
+</script>
+
+</body>
+</html>
